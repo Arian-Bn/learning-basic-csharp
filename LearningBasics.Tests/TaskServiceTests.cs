@@ -192,4 +192,18 @@ public class TaskServiceTests
 
         Assert.True(result);
     }
+
+    [Fact]
+    public void GetIncompleteTasks_AllTasksCompleted_ReturnsEmptyList()
+    {
+        var service = new TaskService();
+        service.AddTask(1, "First task");
+        service.AddTask(2, "Second task");
+        service.CompleteTask(1);
+        service.CompleteTask(2);
+
+        var result = service.GetIncompleteTasks();
+
+        Assert.Empty(result);
+    }
 }
