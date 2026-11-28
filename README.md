@@ -5,7 +5,7 @@ A structured console application designed to practice core C# programming concep
 
 ## Features
 - **Task Tracker (Full CRUD & LINQ):** Interactive task management system separated into a domain model (`TodoTask`) and a decoupled business logic layer (`TaskService`). Supports creating, viewing, filtering incomplete tasks, checking task completion status via LINQ (`Where`, `Any`), completing (`enum` status results), and deleting tasks.
-- **Unit Testing (`xUnit`):** Dedicated `LearningBasics.Tests` project covering `TaskService` business logic and exception handling using the Arrange–Act–Assert (AAA) pattern.
+- **Unit Testing (`xUnit`):** Dedicated `LearningBasics.Tests` project with 18 isolated test cases covering `TaskService` (`AddTask`, `FindById`, `CompleteTask`, `DeleteTask`, `GetIncompleteTasks`, `HasCompletedTasks`) and exception handling using `[Fact]`, `[Theory]`, `[InlineData]`, and the Arrange–Act–Assert (AAA) pattern.
 - **Phone Book:** Object-oriented contact manager using `List<Contact>` with duplicate checking and search functionality.
 - **Algorithms & Data Structures:** Practical implementations of Linear Search, Duplicate Detection (`O(N)` via `HashSet<T>` / `Dictionary`), and Valid Anagram frequency counters.
 - **Core C# Fundamentals:** Interactive modules demonstrating array operations, `List<T>` collections, password validation, and safe user input parsing (`int.TryParse`).
@@ -19,7 +19,7 @@ A structured console application designed to practice core C# programming concep
    ```
 3. Run the console application:
    ```bash
-   dotnet run
+   dotnet run --project LearningBasics.csproj
    ```
 4. Run the unit tests:
    ```bash
@@ -34,6 +34,6 @@ A structured console application designed to practice core C# programming concep
 ## What I Learned
 - **Object-Oriented Design & Decoupling:** Separating domain validation (`TodoTask` constructor), business logic (`TaskService`), and console UI (`Program.cs`) using strict return contracts (`bool`, `enum`, `Nullable`).
 - **LINQ & Generics:** Filtering and querying collections declaratively (`Where`, `Select`, `FirstOrDefault`, `Any`, `OrderBy`) and writing type-safe generic code (`List<T>`, `Dictionary<TKey, TValue>`, `HashSet<T>`).
-- **Unit Testing (`xUnit`):** Structuring automated tests with Arrange–Act–Assert (`[Fact]`, `Assert.Throws<T>`) and managing multi-project solutions (`.slnx`).
+- **Unit Testing (`xUnit`):** Structuring automated tests with Arrange–Act–Assert (`[Fact]`, `[Theory]`, `[InlineData]`, `Assert.Throws<T>`) and managing multi-project solutions (`.slnx`).
 - **Defensive Programming & Null Safety:** Enforcing `#nullable enable`, preventing runtime crashes using `int.TryParse`, `string.IsNullOrWhiteSpace`, guard clauses, and `try/catch` exception handling.
 - **Developer Workflow:** Structuring clean Git commits (Conventional Commits), configuring `.gitignore`, and developing in a Linux environment.
